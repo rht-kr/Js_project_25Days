@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>javascript const</h1>
+    <p>Declaring a constant object does NOT make the objects properties unchangeable:</p>
+    <p id="demo"></p>
+    <script>
+        //You can create a const object:
+        const car = {type:"fiat", model:"500", color:"white"};
+
+        // You can change a property:
+        car.color = "red";
+
+        //You can add a property:
+        car.owner = "johnson";
+        document.getElementById("demo").innerHTML="car owner is "+ car.owner+"  .my car color is "+car.color
+    </script>
+</body>
+</html>

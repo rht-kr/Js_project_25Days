@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>javaScript const</h>
+    <h3>cannot be Reassigned</h3>
+    <p>A variable defined with the <b>const</b> keyword cannot be Reassigned:</p>
+    <p id="demo"></p>
+    <script>
+    try {
+        const Pi = 3.141592653589793;
+        Pi = 3.14;  //this will give an error
+    }
+    catch (err) {
+       
+        document.getElementById("demo").innerHTML=err;
+    }
+    </script>
+</body>
+</html>

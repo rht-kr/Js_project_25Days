@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+<script>
+    function getVillageName(){
+        document.getElementById("name").innerHTML="My village name is Niranjanpur."
+    }
+
+    function getMassege()
+    {
+        document.getElementById("idName").innerHTML="Thank you for entrying personal details."
+    }
+</script>
+</head>
+<body>
+    <p id="name">click to know village name!</p>
+    <button type="button" onclick="getVillageName()">click</button>
+    
+    <form>
+        <div id="idName">
+            <label for="fname">first name</label>
+            <input type="text" name="first name">
+            <br>
+            <label for="lname">last name</label>
+            <input type="text" name="last name">
+            
+            <label for="dob" name="dob">date of birth</label>
+            <input type="date" name="date of birth">
+            <button type="submit"  onclick="getMassege()">submit</button>
+
+        </div>
+    </form>
+    
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>javascript is case sensitive</h1>
+    <h4>All javascript identifiers are <b>case sensitive.</b></h4>
+    <p>The variables <b>lastname</b> and <b>lastName</b>, are two different variables:</p>
+    <p id="demo"></p>
+    <script>
+        let lastname, lastName;
+        lastName = "doe";
+        lastname = "peterson";
+        document.getElementById("demo").innerHTML=lastName
+        document.getElementById("demo").innerHTML=lastname
+    </script>
+
+</body>
+</html>
