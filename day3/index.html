@@ -1,14 +1,218 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=>, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    <h1>my web page</h1>
-    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquam, distinctio? At dicta dolorum laudantium impedit alias porro. Asperiores cupiditate placeat nam? Nobis officia eligendi ea. Omnis ea fugit illo voluptatibus?</p>
-   <button type="button" onclick="document.write(154+5)">submit</button>
-  
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Day 03 — Safe DOM Output vs document.write()</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        background:
+          radial-gradient(ellipse at 18% 12%, rgba(56, 189, 248, 0.14), transparent 44%),
+          radial-gradient(ellipse at 86% 86%, rgba(52, 211, 153, 0.12), transparent 44%),
+          #0b0f17;
+        color: #eef2ff;
+      }
+
+      .card {
+        width: min(500px, 100%);
+        padding: 28px 24px;
+        border-radius: 22px;
+        background: rgba(19, 25, 38, 0.9);
+        border: 1px solid #273247;
+        backdrop-filter: blur(12px);
+        display: grid;
+        gap: 16px;
+        box-shadow: 0 22px 54px rgba(0, 0, 0, 0.42);
+      }
+
+      .kicker {
+        color: #38bdf8;
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 4px 0 6px;
+        font-size: 1.5rem;
+      }
+
+      .subtitle {
+        margin: 0;
+        color: #94a3b8;
+        font-size: 0.88rem;
+        line-height: 1.55;
+      }
+
+      .calc-row {
+        display: grid;
+        grid-template-columns: 1fr 74px 1fr;
+        gap: 8px;
+      }
+
+      input,
+      select {
+        min-height: 42px;
+        padding: 0 12px;
+        border-radius: 10px;
+        border: 1px solid #334155;
+        background: #0b0f17;
+        color: #eef2ff;
+        font: 600 0.95rem/1 inherit;
+        text-align: center;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .btn {
+        flex: 1 1 160px;
+        min-height: 42px;
+        padding: 0 16px;
+        border-radius: 999px;
+        border: 1px solid #334155;
+        background: #1e293b;
+        color: #f8fafc;
+        font: 600 0.84rem/1 inherit;
+        cursor: pointer;
+        transition: transform 0.14s ease, border-color 0.14s ease;
+      }
+
+      .btn:hover {
+        transform: translateY(-1px);
+        border-color: #38bdf8;
+      }
+
+      .btn--primary {
+        border: 0;
+        background: #f7df1e;
+        color: #111827;
+        font-weight: 700;
+      }
+
+      .result {
+        padding: 16px;
+        border-radius: 14px;
+        background: #0b0f17;
+        border: 1px solid #243045;
+        text-align: center;
+        display: grid;
+        gap: 6px;
+      }
+
+      .result code {
+        color: #7dd3fc;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.78rem;
+      }
+
+      .result strong {
+        font-size: 2rem;
+        color: #34d399;
+      }
+
+      .result.is-warn {
+        border-color: rgba(248, 113, 113, 0.5);
+        background: rgba(248, 113, 113, 0.08);
+      }
+
+      .result.is-warn strong {
+        color: #f87171;
+      }
+
+      a.back {
+        text-align: center;
+        color: #38bdf8;
+        font-size: 0.84rem;
+        text-decoration: none;
+      }
+
+      a.back:hover {
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <div>
+        <span class="kicker">Day 03 · Safe DOM Output</span>
+        <h1>My Interactive Web Page</h1>
+        <p class="subtitle">
+          Originally this page used <code>document.write(154 + 5)</code>, which erases the entire page after loading. Use <code>textContent</code> instead to update just the output!
+        </p>
+      </div>
+
+      <div class="calc-row">
+        <input id="num-a" type="number" value="154" aria-label="First number" />
+        <select id="op" aria-label="Operator">
+          <option value="+" selected>+</option>
+          <option value="-">−</option>
+          <option value="*">×</option>
+          <option value="/">÷</option>
+        </select>
+        <input id="num-b" type="number" value="5" aria-label="Second number" />
+      </div>
+
+      <div class="actions">
+        <button id="safe-btn" type="button" class="btn btn--primary">Calculate (textContent)</button>
+        <button id="sim-btn" type="button" class="btn">Simulate document.write()</button>
+      </div>
+
+      <div id="result" class="result">
+        <code id="result-code">output.textContent = 154 + 5</code>
+        <strong id="result-val">159</strong>
+      </div>
+
+      <a class="back" href="../">← Back to 25 Days Hub</a>
+    </main>
+
+    <script>
+      const numA = document.getElementById("num-a");
+      const numB = document.getElementById("num-b");
+      const opEl = document.getElementById("op");
+      const resultBox = document.getElementById("result");
+      const resultCode = document.getElementById("result-code");
+      const resultVal = document.getElementById("result-val");
+
+      function compute() {
+        const a = Number(numA.value) || 0;
+        const b = Number(numB.value) || 0;
+        const op = opEl.value;
+        let out = 0;
+        if (op === "+") out = a + b;
+        if (op === "-") out = a - b;
+        if (op === "*") out = a * b;
+        if (op === "/") out = b === 0 ? "∞" : Number((a / b).toFixed(2));
+        return { a, b, op, out };
+      }
+
+      document.getElementById("safe-btn").addEventListener("click", () => {
+        const { a, b, op, out } = compute();
+        resultBox.classList.remove("is-warn");
+        resultCode.textContent = `output.textContent = ${a} ${op} ${b}  (Page stays intact!)`;
+        resultVal.textContent = String(out);
+      });
+
+      document.getElementById("sim-btn").addEventListener("click", () => {
+        const { a, b, op, out } = compute();
+        resultBox.classList.add("is-warn");
+        resultCode.textContent = `document.write(${a} ${op} ${b}) would wipe the whole DOM and leave only:`;
+        resultVal.textContent = String(out);
+      });
+    </script>
+  </body>
 </html>
