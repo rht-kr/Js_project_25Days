@@ -1,25 +1,106 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    <h1>javascript varialbe</h1>
-    <p>type of varialbe</p>
-    <ul>
-        <li>var</li>
-        <li>const</li>
-        <li>let</li>
-    </ul>
-    <p id="demo"></p>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Day 11 — Variable Assignment</title>
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        margin: 0; min-height: 100vh; padding: 24px;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        display: grid; place-items: center;
+        background:
+          radial-gradient(ellipse at 16% 10%, rgba(56, 189, 248, 0.14), transparent 44%),
+          radial-gradient(ellipse at 86% 88%, rgba(247, 223, 30, 0.1), transparent 44%),
+          #0b0f17;
+        color: #eef2ff;
+      }
+      .card {
+        width: min(560px, 100%); padding: 28px 24px; border-radius: 22px;
+        background: rgba(19, 25, 38, 0.92); border: 1px solid #273247;
+        box-shadow: 0 22px 54px rgba(0, 0, 0, 0.42); display: grid; gap: 16px;
+      }
+      .kicker {
+        color: #38bdf8; font-size: 0.7rem; font-weight: 700;
+        letter-spacing: 0.14em; text-transform: uppercase;
+      }
+      h1 { margin: 4px 0 6px; font-size: 1.5rem; }
+      .desc { margin: 0; color: #94a3b8; font-size: 0.88rem; line-height: 1.55; }
+      pre {
+        margin: 0; padding: 14px; border-radius: 12px;
+        background: #090d14; border: 1px solid #1f2a3c;
+        color: #7dd3fc; font: 500 0.8rem/1.55 ui-monospace, SFMono-Regular, Menlo, monospace;
+        overflow-x: auto;
+      }
+      .inputs { display: grid; gap: 10px; }
+      label {
+        display: grid; gap: 5px; font-size: 0.72rem;
+        font-weight: 700; letter-spacing: 0.06em; color: #94a3b8;
+      }
+      input {
+        min-height: 40px; padding: 0 12px; border-radius: 10px;
+        border: 1px solid #334155; background: #0b0f17; color: #eef2ff;
+        font: inherit; font-size: 0.88rem;
+      }
+      input:focus { outline: 0; border-color: #38bdf8; }
+      .btn {
+        min-height: 42px; padding: 0 18px; border: 0; border-radius: 999px;
+        background: #f7df1e; color: #111827; font: 700 0.86rem/1 inherit;
+        cursor: pointer; transition: transform 0.14s ease;
+      }
+      .btn:hover { transform: translateY(-1px); }
+      .output {
+        margin: 0; padding: 14px; border-radius: 12px;
+        background: rgba(52, 211, 153, 0.1); border: 1px solid rgba(52, 211, 153, 0.42);
+        color: #d1fae5; font: 600 0.84rem/1.55 ui-monospace, SFMono-Regular, Menlo, monospace;
+        white-space: pre-wrap;
+      }
+      .nav {
+        display: flex; justify-content: space-between; align-items: center;
+        padding-top: 12px; border-top: 1px solid #243045; font-size: 0.82rem;
+      }
+      .nav a { color: #38bdf8; text-decoration: none; font-weight: 600; }
+      .nav a:hover { text-decoration: underline; }
+      @media (max-width: 480px) {
+        .inputs { grid-template-columns: 1fr !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <div>
+        <span class="kicker">Day 11 · Variables</span>
+        <h1>Variable Assignment</h1>
+        <p class="desc">JavaScript supports var, let, and const for declaring variables and storing values.</p>
+      </div>
+      <pre><code>let x = 5;
+let y = 6;
+let z = x + y;
+// Result: 11</code></pre>
+      <div class="inputs" style="grid-template-columns: repeat(2, minmax(0, 1fr));"><label>X<input id="in-x" type="number" value="5" /></label>
+<label>Y<input id="in-y" type="number" value="6" /></label></div>
+      <button id="run-btn" type="button" class="btn">Compute z = x + y</button>
+      <div id="output" class="output"></div>
+      <nav class="nav">
+        <a href="../day10/">← Day 10</a>
+        <a href="../">25 Days Hub</a>
+        <a href="../day12/">Day 12 →</a>
+      </nav>
+    </main>
     <script>
-        let x, y, z;
-        x = 5;
-        y = 6;
-        z = x + y;
-        document.getElementById("demo").innerHTML="sum of the two number"+z+"."
+      const outEl = document.getElementById("output");
+      function runDemo() {
+        const x = Number(document.getElementById('in-x').value) || 0;
+          const y = Number(document.getElementById('in-y').value) || 0;
+          return `let x = ${x}, y = ${y};\n→ z = ${x + y}`;
+      }
+      function execute() {
+        outEl.textContent = runDemo();
+      }
+      document.getElementById("run-btn").addEventListener("click", execute);
+      document.querySelectorAll("input").forEach((el) => el.addEventListener("input", execute));
+      execute();
     </script>
-</body>
+  </body>
 </html>
