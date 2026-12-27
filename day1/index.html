@@ -1,18 +1,289 @@
-<!DOCTYPE html>
-<html>
-<body>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Day 01 — What Can JavaScript Do?</title>
+    <style>
+      :root {
+        --bulb-color: #ffd54f;
+        --glow-alpha: 0;
+      }
 
-<h2>What Can JavaScript Do?</h2>
+      * {
+        box-sizing: border-box;
+      }
 
-<p>JavaScript can change HTML attribute values.</p>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        background: #0b0f17;
+        color: #eef2ff;
+        transition: background 0.35s ease;
+      }
 
-<p>In this case JavaScript changes the value of the src (source) attribute of an image.</p>
+      body.is-on {
+        background:
+          radial-gradient(circle at 50% 34%, color-mix(in srgb, var(--bulb-color) 28%, transparent), transparent 58%),
+          #0d1320;
+      }
 
-<button onclick="document.getElementById('myImage').src='pic_bulbon.gif'">Turn on the light</button>
+      .card {
+        width: min(460px, 100%);
+        padding: 28px 24px;
+        border-radius: 22px;
+        background: rgba(19, 25, 38, 0.88);
+        border: 1px solid #273247;
+        backdrop-filter: blur(12px);
+        text-align: center;
+        display: grid;
+        gap: 16px;
+        box-shadow: 0 22px 54px rgba(0, 0, 0, 0.42);
+      }
 
-<img id="myImage" src="pic_bulboff.gif" style="width:100px">
+      .kicker {
+        color: #38bdf8;
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
 
-<button onclick="document.getElementById('myImage').src='pic_bulboff.gif'">Turn off the light</button>
+      h1 {
+        margin: 4px 0 6px;
+        font-size: 1.5rem;
+      }
 
-</body>
+      .subtitle {
+        margin: 0;
+        color: #94a3b8;
+        font-size: 0.88rem;
+        line-height: 1.5;
+      }
+
+      .bulb-btn {
+        border: 0;
+        background: transparent;
+        cursor: pointer;
+        margin: 0 auto;
+        padding: 8px;
+        display: grid;
+        place-items: center;
+      }
+
+      .bulb-svg {
+        width: 148px;
+        height: 184px;
+        transition: filter 0.3s ease, transform 0.2s ease;
+      }
+
+      .bulb-btn:hover .bulb-svg {
+        transform: scale(1.04);
+      }
+
+      .bulb-glass {
+        fill: #273247;
+        stroke: #475569;
+        transition: fill 0.3s ease, stroke 0.3s ease;
+      }
+
+      .bulb-filament {
+        stroke: #64748b;
+        transition: stroke 0.3s ease;
+      }
+
+      body.is-on .bulb-svg {
+        filter: drop-shadow(0 0 calc(28px * var(--glow-alpha)) var(--bulb-color))
+          drop-shadow(0 0 calc(60px * var(--glow-alpha)) color-mix(in srgb, var(--bulb-color) 65%, transparent));
+      }
+
+      body.is-on .bulb-glass {
+        fill: var(--bulb-color);
+        stroke: #fff7d6;
+        opacity: calc(0.35 + 0.65 * var(--glow-alpha));
+      }
+
+      body.is-on .bulb-filament {
+        stroke: #ffffff;
+      }
+
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+      }
+
+      .btn {
+        min-height: 40px;
+        padding: 0 18px;
+        border-radius: 999px;
+        border: 1px solid #334155;
+        background: #1e293b;
+        color: #f8fafc;
+        font: 600 0.86rem/1 inherit;
+        cursor: pointer;
+        transition: transform 0.14s ease, border-color 0.14s ease;
+      }
+
+      .btn:hover {
+        transform: translateY(-1px);
+        border-color: #38bdf8;
+      }
+
+      .btn--on {
+        border: 0;
+        background: var(--bulb-color);
+        color: #111827;
+        font-weight: 700;
+      }
+
+      .slider-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 0.78rem;
+        color: #94a3b8;
+        padding: 0 8px;
+      }
+
+      .slider-row input {
+        flex: 1;
+        accent-color: var(--bulb-color);
+      }
+
+      .swatches {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+      }
+
+      .swatch {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        border: 2px solid transparent;
+        cursor: pointer;
+        padding: 0;
+      }
+
+      .swatch.is-active {
+        border-color: #ffffff;
+        transform: scale(1.12);
+      }
+
+      .inspector {
+        padding: 10px 12px;
+        border-radius: 10px;
+        background: #090d14;
+        border: 1px solid #1e293b;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.76rem;
+        color: #7dd3fc;
+      }
+
+      a.back {
+        color: #38bdf8;
+        font-size: 0.84rem;
+        text-decoration: none;
+      }
+
+      a.back:hover {
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <div>
+        <span class="kicker">Day 01 · DOM Attributes &amp; Style</span>
+        <h1>What Can JavaScript Do?</h1>
+        <p class="subtitle">
+          JavaScript dynamically updates HTML attributes, classes, and CSS styles. Click the bulb or use the buttons below!
+        </p>
+      </div>
+
+      <button class="bulb-btn" id="bulb-toggle" type="button" aria-label="Toggle light bulb">
+        <svg id="myBulb" class="bulb-svg" viewBox="0 0 120 150" fill="none" data-state="off">
+          <path
+            class="bulb-glass"
+            d="M60 14 C34 14 16 33 16 58 C16 74 25 88 38 97 C42 100 44 105 44 111 H76 C76 105 78 100 82 97 C95 88 104 74 104 58 C104 33 86 14 60 14 Z"
+            stroke-width="3"
+          />
+          <path
+            class="bulb-filament"
+            d="M49 111 V82 C49 74 55 70 60 76 C65 70 71 74 71 82 V111"
+            stroke-width="3"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <rect x="43" y="111" width="34" height="8" rx="4" fill="#64748b" />
+          <rect x="45" y="121" width="30" height="7" rx="3.5" fill="#475569" />
+          <rect x="49" y="130" width="22" height="7" rx="3.5" fill="#334155" />
+          <path d="M55 137 H65 L62 143 H58 Z" fill="#1e293b" />
+        </svg>
+      </button>
+
+      <div class="controls">
+        <button id="on-btn" class="btn btn--on" type="button">Turn On</button>
+        <button id="off-btn" class="btn" type="button">Turn Off</button>
+      </div>
+
+      <label class="slider-row">
+        <span>Brightness</span>
+        <input id="brightness" type="range" min="15" max="100" value="85" />
+        <strong id="brightness-val">85%</strong>
+      </label>
+
+      <div class="swatches" role="group" aria-label="Bulb color">
+        <button class="swatch is-active" data-color="#ffd54f" style="background:#ffd54f" title="Warm Gold"></button>
+        <button class="swatch" data-color="#38bdf8" style="background:#38bdf8" title="Cool Cyan"></button>
+        <button class="swatch" data-color="#a78bfa" style="background:#a78bfa" title="Violet Neon"></button>
+        <button class="swatch" data-color="#34d399" style="background:#34d399" title="Emerald"></button>
+        <button class="swatch" data-color="#fb7185" style="background:#fb7185" title="Rose"></button>
+      </div>
+
+      <code class="inspector" id="inspector">bulb.dataset.state = "off"</code>
+
+      <a class="back" href="../">← Back to 25 Days Hub</a>
+    </main>
+
+    <script>
+      const bulbEl = document.getElementById("myBulb");
+      const inspectorEl = document.getElementById("inspector");
+      const brightnessInput = document.getElementById("brightness");
+      const brightnessVal = document.getElementById("brightness-val");
+      let isOn = false;
+
+      function updateBulb(nextState) {
+        isOn = nextState;
+        const pct = Number(brightnessInput.value);
+        document.body.classList.toggle("is-on", isOn);
+        document.documentElement.style.setProperty("--glow-alpha", isOn ? String(pct / 100) : "0");
+        bulbEl.setAttribute("data-state", isOn ? "on" : "off");
+        inspectorEl.textContent = `bulb.dataset.state = "${isOn ? "on" : "off"}"  |  brightness = ${isOn ? pct : 0}%`;
+      }
+
+      document.getElementById("on-btn").addEventListener("click", () => updateBulb(true));
+      document.getElementById("off-btn").addEventListener("click", () => updateBulb(false));
+      document.getElementById("bulb-toggle").addEventListener("click", () => updateBulb(!isOn));
+
+      brightnessInput.addEventListener("input", () => {
+        brightnessVal.textContent = `${brightnessInput.value}%`;
+        if (isOn) updateBulb(true);
+      });
+
+      document.querySelectorAll(".swatch").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.documentElement.style.setProperty("--bulb-color", btn.dataset.color);
+          document.querySelectorAll(".swatch").forEach((s) => s.classList.toggle("is-active", s === btn));
+          if (!isOn) updateBulb(true);
+        });
+      });
+    </script>
+  </body>
 </html>
