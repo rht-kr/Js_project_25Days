@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Day 25 — JavaScript Final Quiz</title>
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        margin: 0; min-height: 100vh; font-family: system-ui, -apple-system, sans-serif;
+        display: grid; place-items: center; padding: 24px;
+        background: #0b0f17; color: #eef2ff;
+      }
+      .quiz {
+        width: min(520px, 100%); padding: 28px; border-radius: 20px;
+        background: #131926; border: 1px solid #273247; display: grid; gap: 16px;
+      }
+      h1 { margin: 0; font-size: 1.4rem; }
+      .opts { display: grid; gap: 8px; }
+      .opt {
+        text-align: left; padding: 12px 14px; border-radius: 10px;
+        border: 1px solid #273247; background: #192233; color: #eef2ff;
+        font: 600 0.9rem/1.3 inherit; cursor: pointer;
+      }
+      .opt:hover { border-color: #38bdf8; }
+      .opt.correct { border-color: #34d399; background: rgba(52,211,153,0.16); color: #34d399; }
+      .opt.wrong { border-color: #f87171; background: rgba(248,113,113,0.16); color: #f87171; }
+      .primary {
+        min-height: 40px; border: 0; border-radius: 999px;
+        background: #f7df1e; color: #111827; font: 700 0.88rem/1 inherit; cursor: pointer;
+      }
+      a { color: #38bdf8; font-size: 0.84rem; text-decoration: none; }
+    </style>
+  </head>
+  <body>
+    <main class="quiz">
+      <div style="display:flex; justify-content:space-between; font-size:0.75rem; color:#38bdf8; font-weight:700;">
+        <span>DAY 25 · FINAL QUIZ</span>
+        <span id="counter">1 / 6</span>
+      </div>
+      <h1 id="question">Loading…</h1>
+      <div id="options" class="opts"></div>
+      <button id="next-btn" class="primary" type="button" hidden>Next Question</button>
+      <a href="../">← Back to 25 Days Hub</a>
+    </main>
+    <script>
+      const Q = [
+        { q: "Can you modify elements inside a `const` array?", o: ["Yes, elements can be mutated", "No, arrays are always frozen", "Only in strict mode"], a: 0 },
+        { q: "Is JavaScript case-sensitive?", o: ["No", "Yes (`myVar` ≠ `myvar`)", "Only for functions"], a: 1 },
+        { q: "What does `8 % 2` return?", o: ["4", "0", "2"], a: 1 },
+        { q: "Which keyword creates a block-scoped constant?", o: ["var", "const", "static"], a: 1 },
+        { q: "What is used for a single-line comment in JS?", o: ["<!-- -->", "//", "#"], a: 1 },
+        { q: "What does a `return` statement do in a function?", o: ["Loops the function", "Outputs a value and stops execution", "Deletes variables"], a: 1 },
+      ];
+      let idx = 0, score = 0;
+      const counterEl = document.getElementById("counter");
+      const qEl = document.getElementById("question");
+      const optsEl = document.getElementById("options");
+      const nextBtn = document.getElementById("next-btn");
+
+      function show() {
+        nextBtn.hidden = true;
+        if (idx >= Q.length) {
+          counterEl.textContent = "DONE";
+          qEl.textContent = `🎉 You scored ${score} / ${Q.length}!`;
+          optsEl.innerHTML = `<button class="primary" onclick="location.reload()">Play Again</button>`;
+          return;
+        }
+        const cur = Q[idx];
+        counterEl.textContent = `${idx + 1} / ${Q.length}`;
+        qEl.textContent = cur.q;
+        optsEl.innerHTML = "";
+        cur.o.forEach((text, i) => {
+          const btn = document.createElement("button");
+          btn.className = "opt";
+          btn.textContent = text;
+          btn.onclick = () => {
+            Array.from(optsEl.children).forEach((b) => (b.disabled = true));
+            if (i === cur.a) { score += 1; btn.classList.add("correct"); }
+            else { btn.classList.add("wrong"); optsEl.children[cur.a].classList.add("correct"); }
+            nextBtn.hidden = false;
+          };
+          optsEl.appendChild(btn);
+        });
+      }
+      nextBtn.onclick = () => { idx += 1; show(); };
+      show();
+    </script>
+  </body>
+</html>

@@ -3,48 +3,556 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>JavaScript 25 Days Practice — Rohit Kumar</title>
+    <meta name="theme-color" content="#0b0f17" />
+    <meta name="description" content="JavaScript 25 Days Challenge — All 25 interactive HTML & JavaScript practice demos by Rohit Kumar with search, topic filters, progress tracker, and live preview modal." />
+    <title>JavaScript 25 Days — Interactive Challenge Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
     <style>
-      :root { color-scheme: dark; font-family: system-ui, -apple-system, sans-serif; }
-      body { margin: 0; min-height: 100vh; background: #0d1117; color: #e6edf3; display: flex; justify-content: center; padding: 48px 20px; }
-      main { width: 100%; max-width: 900px; }
-      h1 { margin: 0 0 8px; font-size: 2rem; background: linear-gradient(90deg, #00bfff, #60a5fa); -webkit-background-clip: text; color: transparent; }
-      p { margin: 0 0 28px; color: #8b949e; }
-      .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
-      a { display: block; padding: 16px; border-radius: 12px; border: 1px solid #30363d; background: #161b22; color: #e6edf3; text-decoration: none; transition: transform .15s, border-color .15s; }
-      a:hover { transform: translateY(-2px); border-color: #00bfff; }
-      span { display: block; font-size: .72rem; color: #00bfff; margin-bottom: 5px; font-weight: 600; letter-spacing: .04em; }
+      :root {
+        --bg: #0b0f17;
+        --surface: #131926;
+        --surface-2: #192233;
+        --line: #273247;
+        --text: #eef2ff;
+        --muted: #8e9cb8;
+        --js: #f7df1e;
+        --cyan: #38bdf8;
+        --emerald: #34d399;
+        --violet: #a78bfa;
+      }
+
+      body[data-theme="light"] {
+        --bg: #f4f6fb;
+        --surface: #ffffff;
+        --surface-2: #eef2f9;
+        --line: #d9e1ee;
+        --text: #0f172a;
+        --muted: #4b5563;
+        --js: #ca8a04;
+        --cyan: #0284c7;
+        --emerald: #059669;
+        --violet: #7c3aed;
+      }
+
+      *, *::before, *::after { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background:
+          radial-gradient(ellipse at 12% 0%, rgba(247, 223, 30, 0.08), transparent 36%),
+          radial-gradient(ellipse at 88% 8%, rgba(56, 189, 248, 0.09), transparent 38%),
+          var(--bg);
+        color: var(--text);
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .shell {
+        width: min(1140px, calc(100% - 30px));
+        margin: 0 auto;
+        padding: 32px 0 48px;
+        display: grid;
+        gap: 20px;
+      }
+
+      .topbar {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 16px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        max-width: 720px;
+      }
+
+      .js-badge {
+        flex: none;
+        width: 54px;
+        height: 54px;
+        border-radius: 14px;
+        display: grid;
+        place-items: end;
+        padding: 7px 9px;
+        background: #f7df1e;
+        color: #111827;
+        font: 800 1.35rem/1 "Space Grotesk", sans-serif;
+        box-shadow: 0 10px 26px rgba(247, 223, 30, 0.25);
+      }
+
+      .kicker {
+        display: inline-block;
+        color: var(--cyan);
+        font: 700 0.68rem/1 "JetBrains Mono", monospace;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 5px 0 6px;
+        font: 700 clamp(1.6rem, 3.4vw, 2.35rem)/1.08 "Space Grotesk", sans-serif;
+        letter-spacing: -0.03em;
+      }
+
+      h1 span { color: var(--js); }
+
+      .subtitle {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.9rem;
+        line-height: 1.5;
+      }
+
+      .btn {
+        min-height: 38px;
+        padding: 0 14px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--surface);
+        color: var(--text);
+        font: 600 0.8rem/1 "Inter", sans-serif;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .btn:hover { border-color: var(--cyan); }
+      .btn--accent {
+        border: 0;
+        background: #f7df1e;
+        color: #111827;
+        font-weight: 700;
+      }
+
+      /* Progress bar */
+      .progress-card {
+        padding: 16px 18px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: var(--surface);
+        display: grid;
+        gap: 10px;
+      }
+
+      .progress-head {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        font-size: 0.84rem;
+      }
+
+      .progress-head strong { color: var(--emerald); }
+
+      .track {
+        height: 8px;
+        border-radius: 999px;
+        background: var(--surface-2);
+        overflow: hidden;
+      }
+
+      .fill {
+        height: 100%;
+        width: 0%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, var(--js), var(--cyan), var(--emerald));
+        transition: width 0.3s ease;
+      }
+
+      /* Toolbar */
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+      }
+
+      .search {
+        flex: 1 1 240px;
+        min-height: 40px;
+        padding: 0 14px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--surface);
+        color: var(--text);
+        font: inherit;
+        font-size: 0.86rem;
+      }
+
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+      }
+
+      .chip {
+        min-height: 34px;
+        padding: 0 12px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--surface);
+        color: var(--muted);
+        font: 600 0.78rem/1 "Inter", sans-serif;
+        cursor: pointer;
+      }
+
+      .chip.is-active {
+        color: #111827;
+        border-color: transparent;
+        background: #f7df1e;
+      }
+
+      /* Cards grid */
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(238px, 1fr));
+        gap: 14px;
+      }
+
+      .card {
+        padding: 16px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: var(--surface);
+        display: grid;
+        gap: 10px;
+        align-content: start;
+        transition: transform 0.16s ease, border-color 0.16s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-2px);
+        border-color: var(--cyan);
+      }
+
+      .card.is-done {
+        border-color: color-mix(in srgb, var(--emerald) 55%, transparent);
+      }
+
+      .card__top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .day-tag {
+        font: 700 0.68rem/1 "JetBrains Mono", monospace;
+        color: var(--cyan);
+        letter-spacing: 0.08em;
+      }
+
+      .cat-tag {
+        padding: 3px 8px;
+        border-radius: 999px;
+        background: var(--surface-2);
+        color: var(--muted);
+        font-size: 0.66rem;
+        font-weight: 600;
+      }
+
+      .card h2 {
+        margin: 0;
+        font: 700 1.02rem/1.28 "Space Grotesk", sans-serif;
+      }
+
+      .card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.78rem;
+        line-height: 1.45;
+      }
+
+      .card__actions {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 6px;
+        padding-top: 8px;
+        border-top: 1px solid var(--line);
+      }
+
+      .mini-btn {
+        min-height: 30px;
+        padding: 0 10px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--surface-2);
+        color: var(--text);
+        font: 600 0.72rem/1 "Inter", sans-serif;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+      }
+
+      .mini-btn:hover { border-color: var(--cyan); }
+      .mini-btn.is-checked {
+        background: rgba(52, 211, 153, 0.16);
+        border-color: var(--emerald);
+        color: var(--emerald);
+      }
+
+      /* Preview Modal */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 40;
+        background: rgba(5, 8, 16, 0.8);
+        backdrop-filter: blur(6px);
+        display: grid;
+        place-items: center;
+        padding: 18px;
+      }
+
+      .modal-backdrop[hidden] { display: none; }
+
+      .modal {
+        width: min(920px, 100%);
+        height: min(82vh, 660px);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: var(--surface);
+        display: grid;
+        grid-template-rows: auto 1fr;
+        overflow: hidden;
+      }
+
+      .modal-head {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 16px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .modal-head strong {
+        font: 700 0.98rem/1 "Space Grotesk", sans-serif;
+      }
+
+      .modal-frame {
+        width: 100%;
+        height: 100%;
+        border: 0;
+        background: #ffffff;
+      }
+
+      .footer {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 10px;
+        padding-top: 14px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 0.8rem;
+      }
+
+      .footer a { color: var(--cyan); text-decoration: none; }
+      .footer a:hover { text-decoration: underline; }
     </style>
   </head>
-  <body>
-    <main>
-      <h1>JavaScript 25 Days</h1>
-      <p>Daily HTML &amp; JavaScript practice demos by Rohit Kumar (Days 1–23 live).</p>
-      <div class="grid">
-        <a href="./day1/"><span>DAY 01</span>What Can JavaScript Do?</a>
-        <a href="./day2/"><span>DAY 02</span>Day 2 Demo</a>
-        <a href="./day3/"><span>DAY 03</span>My Web Page</a>
-        <a href="./day4/"><span>DAY 04</span>JavaScript Statements</a>
-        <a href="./day5/"><span>DAY 05</span>JavaScript Statements</a>
-        <a href="./day6/"><span>DAY 06</span>Math Practice Question</a>
-        <a href="./day7/"><span>DAY 07</span>Semicolons</a>
-        <a href="./day8/"><span>DAY 08</span>JavaScript White Space</a>
-        <a href="./day9/"><span>DAY 09</span>JavaScript Statements</a>
-        <a href="./day10/"><span>DAY 10</span>JavaScript Variable</a>
-        <a href="./day11/"><span>DAY 11</span>JavaScript Variable</a>
-        <a href="./day12/"><span>DAY 12</span>JavaScript Keywords</a>
-        <a href="./day13/"><span>DAY 13</span>Case Sensitivity</a>
-        <a href="./day14/"><span>DAY 14</span>Single-line Comments</a>
-        <a href="./day15/"><span>DAY 15</span>Variables as Containers</a>
-        <a href="./day16/"><span>DAY 16</span>One Statement, Many Variables</a>
-        <a href="./day17/"><span>DAY 17</span>JavaScript Arithmetic</a>
-        <a href="./day18/"><span>DAY 18</span>Day 18 Demo</a>
-        <a href="./day19/"><span>DAY 19</span>Constant Arrays</a>
-        <a href="./day20/"><span>DAY 20</span>JavaScript Const</a>
-        <a href="./day21/"><span>DAY 21</span>JavaScript Const</a>
-        <a href="./day22/"><span>DAY 22</span>JavaScript Function</a>
-        <a href="./day23/"><span>DAY 23</span>Day 23 Demo</a>
+  <body data-theme="dark">
+    <div class="shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="js-badge" aria-hidden="true">JS</div>
+          <div>
+            <span class="kicker">25 / 25 DAYS COMPLETE · INTERACTIVE HUB</span>
+            <h1>JavaScript <span>25 Days</span></h1>
+            <p class="subtitle">Daily HTML &amp; JavaScript practice demos covering DOM events, syntax, variables, <code>const</code>, arrays, functions, and interactive mini-apps.</p>
+          </div>
+        </div>
+        <button id="theme-btn" type="button" class="btn">☀️ Light Mode</button>
+      </header>
+
+      <section class="progress-card" aria-label="Learning progress">
+        <div class="progress-head">
+          <span>Your Practice Progress: <strong id="done-count">0 / 25</strong> completed</span>
+          <button id="reset-progress" type="button" class="btn" style="min-height: 30px; font-size: 0.72rem;">Reset</button>
+        </div>
+        <div class="track"><div id="progress-fill" class="fill"></div></div>
+      </section>
+
+      <section class="toolbar" aria-label="Filter projects">
+        <input id="search-input" class="search" type="search" placeholder="Search any day or topic (e.g. const, array, function, quiz)…" />
+        <div class="chips" role="tablist">
+          <button type="button" class="chip is-active" data-cat="All">All (25)</button>
+          <button type="button" class="chip" data-cat="Basics">Basics</button>
+          <button type="button" class="chip" data-cat="Variables">Variables</button>
+          <button type="button" class="chip" data-cat="Const & Arrays">Const &amp; Arrays</button>
+          <button type="button" class="chip" data-cat="Functions & DOM">Functions &amp; DOM</button>
+        </div>
+      </section>
+
+      <main id="grid" class="grid"></main>
+
+      <footer class="footer">
+        <p>Built by <a href="https://professional-portfolio-one-mauve.vercel.app" target="_blank" rel="noreferrer">Rohit Kumar</a></p>
+        <p><a href="https://github.com/rht-kr/Js_project_25Days" target="_blank" rel="noreferrer">View Source on GitHub</a></p>
+      </footer>
+    </div>
+
+    <div id="preview-modal" class="modal-backdrop" role="dialog" aria-modal="true" hidden>
+      <div class="modal">
+        <div class="modal-head">
+          <strong id="modal-title">Day Preview</strong>
+          <div style="display:flex; gap:8px;">
+            <a id="modal-open" href="./" target="_blank" rel="noreferrer" class="btn btn--accent">Open Fullscreen ↗</a>
+            <button id="modal-close" type="button" class="btn">Close</button>
+          </div>
+        </div>
+        <iframe id="modal-frame" class="modal-frame" title="Daily JS Demo Preview"></iframe>
       </div>
-    </main>
+    </div>
+
+    <script>
+      const DONE_KEY = "js25_done_days_v1";
+      const DAYS = [
+        { d: 1, title: "What Can JavaScript Do?", cat: "Basics", desc: "Dynamic content & button click updates." },
+        { d: 2, title: "DOM Click & Form Events", cat: "Functions & DOM", desc: "Button onclick handlers & form message updates." },
+        { d: 3, title: "My Web Page Script", cat: "Basics", desc: "Simple interactive HTML + JS starter page." },
+        { d: 4, title: "JavaScript Statements", cat: "Basics", desc: "Understanding execution order and statements." },
+        { d: 5, title: "Statements Practice", cat: "Basics", desc: "Multi-statement DOM output exercise." },
+        { d: 6, title: "Math Practice Question", cat: "Basics", desc: "Arithmetic evaluation and result rendering." },
+        { d: 7, title: "Semicolons", cat: "Basics", desc: "Statement separation rules in JavaScript." },
+        { d: 8, title: "JavaScript White Space", cat: "Basics", desc: "Readable spacing and formatting conventions." },
+        { d: 9, title: "Statements & Expressions", cat: "Basics", desc: "Combining expressions with DOM writes." },
+        { d: 10, title: "Variables & Literals", cat: "Variables", desc: "Storing literal values in variables." },
+        { d: 11, title: "Variable Assignment", cat: "Variables", desc: "Declaring and updating JS variables." },
+        { d: 12, title: "JavaScript Keywords", cat: "Variables", desc: "Working with var, let, and reserved words." },
+        { d: 13, title: "Case Sensitivity", cat: "Variables", desc: "How JS differentiates uppercase & lowercase names." },
+        { d: 14, title: "Single-line Comments", cat: "Basics", desc: "Documenting and toggling code with //." },
+        { d: 15, title: "Variables as Containers", cat: "Variables", desc: "4 ways to declare JavaScript variables." },
+        { d: 16, title: "One Statement, Many Vars", cat: "Variables", desc: "Declaring multiple variables cleanly in one line." },
+        { d: 17, title: "JavaScript Arithmetic", cat: "Basics", desc: "Operators (+, -, *, /, %) in practice." },
+        { d: 18, title: "JavaScript Const", cat: "Const & Arrays", desc: "Immutable bindings using const." },
+        { d: 19, title: "Constant Arrays", cat: "Const & Arrays", desc: "Mutating elements inside a const array." },
+        { d: 20, title: "Const Objects & Scope", cat: "Const & Arrays", desc: "Exploring const behavior with objects." },
+        { d: 21, title: "Const Practice Lab", cat: "Const & Arrays", desc: "Reassignment vs mutation examples." },
+        { d: 22, title: "JavaScript Functions", cat: "Functions & DOM", desc: "Defining and invoking reusable functions." },
+        { d: 23, title: "Function Return & Sum", cat: "Functions & DOM", desc: "Returning computed values via sum(56, 78)." },
+        { d: 24, title: "DOM Color & Event Lab", cat: "Functions & DOM", desc: "Live color mixer, click counter & keyboard events." },
+        { d: 25, title: "Final JS Quiz (25/25)", cat: "Functions & DOM", desc: "Interactive 6-question JavaScript quiz & score tracker." },
+      ];
+
+      const gridEl = document.getElementById("grid");
+      const searchEl = document.getElementById("search-input");
+      const doneCountEl = document.getElementById("done-count");
+      const fillEl = document.getElementById("progress-fill");
+      const resetBtn = document.getElementById("reset-progress");
+      const themeBtn = document.getElementById("theme-btn");
+      const modal = document.getElementById("preview-modal");
+      const modalTitle = document.getElementById("modal-title");
+      const modalOpen = document.getElementById("modal-open");
+      const modalFrame = document.getElementById("modal-frame");
+      const modalClose = document.getElementById("modal-close");
+
+      let activeCat = "All";
+      let done = new Set();
+      try {
+        done = new Set(JSON.parse(localStorage.getItem(DONE_KEY) || "[]"));
+      } catch {}
+
+      function saveDone() {
+        try { localStorage.setItem(DONE_KEY, JSON.stringify([...done])); } catch {}
+      }
+
+      function render() {
+        doneCountEl.textContent = `${done.size} / 25`;
+        fillEl.style.width = `${(done.size / 25) * 100}%`;
+
+        const q = searchEl.value.trim().toLowerCase();
+        const list = DAYS.filter((item) => {
+          if (activeCat !== "All" && item.cat !== activeCat) return false;
+          if (!q) return true;
+          return `day ${item.d} ${item.title} ${item.cat} ${item.desc}`.toLowerCase().includes(q);
+        });
+
+        gridEl.innerHTML = list.map((item) => {
+          const isDone = done.has(item.d);
+          const num = String(item.d).padStart(2, "0");
+          const href = `./day${item.d}/`;
+          return `
+            <article class="card${isDone ? " is-done" : ""}">
+              <div class="card__top">
+                <span class="day-tag">DAY ${num}</span>
+                <span class="cat-tag">${item.cat}</span>
+              </div>
+              <h2>${item.title}</h2>
+              <p>${item.desc}</p>
+              <div class="card__actions">
+                <div style="display:flex; gap:6px;">
+                  <button type="button" class="mini-btn" data-preview="${item.d}">Preview</button>
+                  <a href="${href}" class="mini-btn">Open ↗</a>
+                </div>
+                <button type="button" class="mini-btn${isDone ? " is-checked" : ""}" data-toggle="${item.d}">
+                  ${isDone ? "✓ Done" : "Mark"}
+                </button>
+              </div>
+            </article>`;
+        }).join("");
+      }
+
+      gridEl.addEventListener("click", (e) => {
+        const previewBtn = e.target.closest("[data-preview]");
+        if (previewBtn) {
+          const d = Number(previewBtn.dataset.preview);
+          const item = DAYS.find((x) => x.d === d);
+          if (!item) return;
+          const url = `./day${d}/`;
+          modalTitle.textContent = `Day ${String(d).padStart(2, "0")} — ${item.title}`;
+          modalOpen.href = url;
+          modalFrame.src = url;
+          modal.hidden = false;
+          return;
+        }
+        const toggleBtn = e.target.closest("[data-toggle]");
+        if (toggleBtn) {
+          const d = Number(toggleBtn.dataset.toggle);
+          if (done.has(d)) done.delete(d);
+          else done.add(d);
+          saveDone();
+          render();
+        }
+      });
+
+      document.querySelectorAll(".chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          activeCat = chip.dataset.cat;
+          document.querySelectorAll(".chip").forEach((c) => c.classList.toggle("is-active", c === chip));
+          render();
+        });
+      });
+
+      searchEl.addEventListener("input", render);
+      resetBtn.addEventListener("click", () => { done.clear(); saveDone(); render(); });
+      modalClose.addEventListener("click", () => { modal.hidden = true; modalFrame.src = "about:blank"; });
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) { modal.hidden = true; modalFrame.src = "about:blank"; }
+      });
+
+      themeBtn.addEventListener("click", () => {
+        const light = document.body.dataset.theme === "light";
+        document.body.dataset.theme = light ? "dark" : "light";
+        themeBtn.textContent = light ? "☀️ Light Mode" : "🌙 Dark Mode";
+      });
+
+      render();
+    </script>
   </body>
 </html>

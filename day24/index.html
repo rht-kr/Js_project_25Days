@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Day 24 — DOM Color & Event Lab</title>
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        margin: 0; min-height: 100vh; font-family: system-ui, -apple-system, sans-serif;
+        display: grid; place-items: center; padding: 24px;
+        background: #0f172a; color: #f8fafc; transition: background 0.3s ease;
+      }
+      .card {
+        width: min(460px, 100%); padding: 28px; border-radius: 20px;
+        background: rgba(15, 23, 42, 0.86); border: 1px solid rgba(255,255,255,0.16);
+        backdrop-filter: blur(12px); text-align: center; display: grid; gap: 16px;
+      }
+      h1 { margin: 0; font-size: 1.5rem; }
+      .swatch { font-family: ui-monospace, monospace; font-size: 1.25rem; font-weight: 700; color: #38bdf8; }
+      .row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+      button, input[type="color"] {
+        min-height: 40px; padding: 0 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2);
+        background: #1e293b; color: #fff; font: 600 0.88rem/1 inherit; cursor: pointer;
+      }
+      .primary { background: #f7df1e; color: #111827; border: 0; }
+      a { color: #38bdf8; font-size: 0.85rem; text-decoration: none; }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <div>
+        <small style="color:#38bdf8; font-weight:700; letter-spacing:0.12em;">DAY 24 · DOM EVENTS</small>
+        <h1>Color &amp; Event Lab</h1>
+      </div>
+      <div class="swatch" id="hex">#0F172A</div>
+      <div class="row">
+        <button class="primary" id="rand-btn" type="button">Random Gradient</button>
+        <input id="picker" type="color" value="#0f172a" aria-label="Pick background color" />
+        <button id="copy-btn" type="button">Copy Hex</button>
+      </div>
+      <p id="status" style="margin:0; color:#94a3b8; font-size:0.86rem;">Clicks: 0 · Last key: —</p>
+      <a href="../">← Back to 25 Days Hub</a>
+    </main>
+    <script>
+      let clicks = 0;
+      let lastKey = "—";
+      const hexEl = document.getElementById("hex");
+      const statusEl = document.getElementById("status");
+      const picker = document.getElementById("picker");
+
+      function updateStatus() {
+        statusEl.textContent = `Clicks: ${clicks} · Last key: ${lastKey}`;
+      }
+      function applyColor(hex) {
+        document.body.style.background = hex;
+        hexEl.textContent = hex.toUpperCase();
+        picker.value = hex;
+      }
+
+      document.getElementById("rand-btn").addEventListener("click", () => {
+        clicks += 1;
+        const c = "#" + Math.floor(Math.random() * 0xffffff).toString(16).padStart(6, "0");
+        applyColor(c);
+        updateStatus();
+      });
+      picker.addEventListener("input", (e) => applyColor(e.target.value));
+      document.getElementById("copy-btn").addEventListener("click", () => {
+        navigator.clipboard?.writeText(hexEl.textContent);
+        clicks += 1;
+        statusEl.textContent = `Copied ${hexEl.textContent}!`;
+      });
+      document.addEventListener("keydown", (e) => { lastKey = e.key; updateStatus(); });
+    </script>
+  </body>
+</html>
