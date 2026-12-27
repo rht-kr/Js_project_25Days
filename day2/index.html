@@ -1,38 +1,268 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-<script>
-    function getVillageName(){
-        document.getElementById("name").innerHTML="My village name is Niranjanpur."
-    }
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Day 02 — DOM Click &amp; Form Events</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
 
-    function getMassege()
-    {
-        document.getElementById("idName").innerHTML="Thank you for entrying personal details."
-    }
-</script>
-</head>
-<body>
-    <p id="name">click to know village name!</p>
-    <button type="button" onclick="getVillageName()">click</button>
-    
-    <form>
-        <div id="idName">
-            <label for="fname">first name</label>
-            <input type="text" name="first name">
-            <br>
-            <label for="lname">last name</label>
-            <input type="text" name="last name">
-            
-            <label for="dob" name="dob">date of birth</label>
-            <input type="date" name="date of birth">
-            <button type="submit"  onclick="getMassege()">submit</button>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        background:
+          radial-gradient(ellipse at 18% 12%, rgba(56, 189, 248, 0.14), transparent 44%),
+          radial-gradient(ellipse at 85% 88%, rgba(167, 139, 250, 0.12), transparent 44%),
+          #0b0f17;
+        color: #eef2ff;
+      }
 
+      .card {
+        width: min(500px, 100%);
+        padding: 28px 24px;
+        border-radius: 22px;
+        background: rgba(19, 25, 38, 0.9);
+        border: 1px solid #273247;
+        backdrop-filter: blur(12px);
+        display: grid;
+        gap: 18px;
+        box-shadow: 0 22px 54px rgba(0, 0, 0, 0.42);
+      }
+
+      .kicker {
+        color: #38bdf8;
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 4px 0 4px;
+        font-size: 1.5rem;
+      }
+
+      .subtitle {
+        margin: 0;
+        color: #94a3b8;
+        font-size: 0.86rem;
+      }
+
+      .section-box {
+        padding: 16px;
+        border-radius: 16px;
+        background: #0f1522;
+        border: 1px solid #243045;
+        display: grid;
+        gap: 12px;
+      }
+
+      .village-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .village-text {
+        margin: 0;
+        font-size: 0.94rem;
+        font-weight: 600;
+        color: #cbd5e1;
+      }
+
+      .village-text.is-revealed {
+        color: #34d399;
+      }
+
+      .form {
+        display: grid;
+        gap: 12px;
+      }
+
+      .row-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      label {
+        display: grid;
+        gap: 5px;
+        font-size: 0.76rem;
+        font-weight: 600;
+        color: #94a3b8;
+      }
+
+      input {
+        min-height: 40px;
+        padding: 0 12px;
+        border-radius: 10px;
+        border: 1px solid #334155;
+        background: #0b0f17;
+        color: #eef2ff;
+        font: inherit;
+        font-size: 0.88rem;
+      }
+
+      input:focus {
+        outline: 0;
+        border-color: #38bdf8;
+      }
+
+      .btn {
+        min-height: 40px;
+        padding: 0 16px;
+        border-radius: 999px;
+        border: 1px solid #334155;
+        background: #1e293b;
+        color: #f8fafc;
+        font: 600 0.84rem/1 inherit;
+        cursor: pointer;
+        transition: transform 0.14s ease, border-color 0.14s ease;
+      }
+
+      .btn:hover {
+        transform: translateY(-1px);
+        border-color: #38bdf8;
+      }
+
+      .btn--primary {
+        border: 0;
+        background: #f7df1e;
+        color: #111827;
+        font-weight: 700;
+      }
+
+      .result-box {
+        padding: 14px;
+        border-radius: 12px;
+        border: 1px solid rgba(52, 211, 153, 0.45);
+        background: rgba(52, 211, 153, 0.1);
+        color: #d1fae5;
+        font-size: 0.88rem;
+        line-height: 1.5;
+      }
+
+      .result-box strong {
+        color: #34d399;
+      }
+
+      .result-box[hidden] {
+        display: none;
+      }
+
+      a.back {
+        text-align: center;
+        color: #38bdf8;
+        font-size: 0.84rem;
+        text-decoration: none;
+      }
+
+      a.back:hover {
+        text-decoration: underline;
+      }
+
+      @media (max-width: 480px) {
+        .row-2 {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <div>
+        <span class="kicker">Day 02 · Click &amp; Form Events</span>
+        <h1>DOM Events Practice</h1>
+        <p class="subtitle">Test button click handlers and live form submission without reloading the page.</p>
+      </div>
+
+      <section class="section-box">
+        <div class="village-row">
+          <p id="village-text" class="village-text">Click to know my village name!</p>
+          <button id="village-btn" type="button" class="btn">Reveal</button>
         </div>
-    </form>
-    
-</body>
+      </section>
+
+      <section class="section-box">
+        <form id="details-form" class="form">
+          <div class="row-2">
+            <label>
+              First Name *
+              <input id="fname" type="text" required placeholder="Rohit" />
+            </label>
+            <label>
+              Last Name *
+              <input id="lname" type="text" required placeholder="Kumar" />
+            </label>
+          </div>
+          <label>
+            Date of Birth *
+            <input id="dob" type="date" required />
+          </label>
+          <button type="submit" class="btn btn--primary">Submit Details</button>
+        </form>
+
+        <div id="result-box" class="result-box" hidden></div>
+      </section>
+
+      <a class="back" href="../">← Back to 25 Days Hub</a>
+    </main>
+
+    <script>
+      const villageText = document.getElementById("village-text");
+      const villageBtn = document.getElementById("village-btn");
+      const form = document.getElementById("details-form");
+      const resultBox = document.getElementById("result-box");
+      let revealed = false;
+
+      villageBtn.addEventListener("click", () => {
+        revealed = !revealed;
+        villageText.textContent = revealed
+          ? "My village name is Niranjanpur."
+          : "Click to know my village name!";
+        villageText.classList.toggle("is-revealed", revealed);
+        villageBtn.textContent = revealed ? "Hide" : "Reveal";
+      });
+
+      function calculateAge(dobString) {
+        const dob = new Date(dobString);
+        const now = new Date();
+        let age = now.getFullYear() - dob.getFullYear();
+        const m = now.getMonth() - dob.getMonth();
+        if (m < 0 || (m === 0 && now.getDate() < dob.getDate())) age -= 1;
+        return age;
+      }
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const fname = document.getElementById("fname").value.trim();
+        const lname = document.getElementById("lname").value.trim();
+        const dob = document.getElementById("dob").value;
+        if (!fname || !lname || !dob) return;
+
+        const formattedDate = new Date(dob).toLocaleDateString("en-IN", {
+          day: "numeric",
+          month: "long",
+          year: "numeric",
+        });
+        const age = calculateAge(dob);
+
+        resultBox.innerHTML = `
+          <strong>✓ Thank you for entering your details!</strong><br />
+          Name: ${fname.replace(/</g, "&lt;")} ${lname.replace(/</g, "&lt;")}<br />
+          Date of Birth: ${formattedDate}${age >= 0 ? ` (${age} years old)` : ""}
+        `;
+        resultBox.hidden = false;
+      });
+    </script>
+  </body>
 </html>
